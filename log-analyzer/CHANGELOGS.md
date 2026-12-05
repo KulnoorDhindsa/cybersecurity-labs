@@ -2,3 +2,5 @@
 
 |Versions|What changed|
 |--------|------------|
+|1.0.0|Orignal code working in controled environment|
+|1.1.0|Using `regex` to obtain IPs and usernames from logs|
