@@ -2,6 +2,7 @@ from collections import Counter
 import re
 
 ip_pattern = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+user_pattern = re.compile(r"Failed password for (?:invalid user )?([a-zA-Z0-9]+)")
 
 failed_ips = Counter()
 failed_users = Counter()
@@ -9,13 +10,14 @@ failed_users = Counter()
 with open("auth_log.txt", "r") as file:
     for line in file:
         if "Failed password" in line:
-            match = ip_pattern.search(line)
-            if not match:
+            ip_match = ip_pattern.search(line)
+            if not ip_match:
                 continue
 
-            ip_address = match.group(0)
-            parts = line.split()
-            username = parts[8] if len(parts) > 8 else "unknown"
+            ip_address = ip_match.group(0)
+
+            user_match = user_pattern.search(line)
+            username = user_match.group(1) if user_match else "unknown"
 
             failed_ips[ip_address] += 1
             failed_users[username] += 1
