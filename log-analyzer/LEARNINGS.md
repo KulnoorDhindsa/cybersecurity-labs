@@ -6,3 +6,8 @@
 - Network prefix (first 3 numbers) + Host ID (4th number)
 ---
 ## `collections.deque`
+
+---
+## regex
+- Regex groups syntax: `(?P<group_name>pattern)`
+---
