@@ -5,7 +5,7 @@ import re
 log_pattern = re.compile(
     r"^(?P<timestamp>[A-Z][a-z]{2}\s+\d+\s+\d{2}:\d{2}:\d{2}).*?"
     r"(?P<status>Failed|Accepted) password for (?:invalid user )?"
-    r"(?P<user>[a-zA-Z0-9_-]+) from (?P<ip>(?:\d{1,3}\.){3}\d{1,3})"
+    r"(?P<user>\S+) from (?P<ip>(?:\d{1,3}\.){3}\d{1,3})"
 )
 
 WINDOW = timedelta(minutes=10)
