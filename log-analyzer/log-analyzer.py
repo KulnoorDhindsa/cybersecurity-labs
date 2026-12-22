@@ -19,6 +19,11 @@ brute_force_successes = []
 current_year = datetime.now().year
 last_timestamp = None
 
+# REPORT: counters used only for the report header
+lines_read = 0
+lines_parsed = 0
+first_timestamp = None
+
 def parse_timestamp(ts_str, year, prev_dt):
     dt = datetime.strptime(f"{year} {ts_str}", "%Y %b %d %H:%M:%S")
     # Handle Dec -> Jan year rollover in multi-month logs
@@ -29,9 +34,11 @@ def parse_timestamp(ts_str, year, prev_dt):
 
 with open("auth_log.txt", "r") as file:
     for line in file:
+        lines_read += 1  # REPORT
         match = log_pattern.search(line)
         if not match:
             continue
+        lines_parsed += 1  # REPORT
 
         status = match.group("status")
         ip = match.group("ip")
@@ -40,6 +47,8 @@ with open("auth_log.txt", "r") as file:
             match.group("timestamp"), current_year, last_timestamp
         )
         last_timestamp = timestamp
+        if first_timestamp is None:  # REPORT
+            first_timestamp = timestamp
 
         # Evict failed attempts older than the 10-minute sliding window
         while recent_fails[ip] and (timestamp - recent_fails[ip][0]) > WINDOW:
@@ -56,23 +65,39 @@ with open("auth_log.txt", "r") as file:
                 brute_force_successes.append((timestamp, ip, user, fail_count))
             recent_fails[ip].clear()
 
-print("Failed login attempts by IP:")
-for ip, count in failed_ips.items():
-    print(f"{ip}: {count}")
-print(f"Total failed login attempts: {sum(failed_ips.values())}")
+# ---------------------------- REPORT ----------------------------
+TOP_N = 10
+window_minutes = int(WINDOW.total_seconds() // 60)
 
-print("\nSuspicious IP Addresses (3+ total fails):")
-for ip, count in failed_ips.items():
-    if count >= 3:
-        print(f"{ip}: {count} failed attempts")
+if first_timestamp:
+    period = f"{first_timestamp:%Y-%m-%d %H:%M} to {last_timestamp:%Y-%m-%d %H:%M}"
+else:
+    period = "n/a (no parsable lines)"
 
-print("\nFailed login attempts by user:")
-for username, count in failed_users.items():
-    print(f"{username}: {count}")
+print("SSH AUTH LOG ANALYSIS")
+print(f"Source: {file.name} | Period: {period}")
+print(f"Lines read: {lines_read} | Parsed: {lines_parsed} | Skipped: {lines_read - lines_parsed}")
+print(f"Rules: >={THRESHOLD} failures within {window_minutes} min before a successful login")
 
-print("\nSuccessful Brute-Force Attacks (20+ fails within 10 mins before login):")
+print("\nFINDINGS")
 if not brute_force_successes:
-    print("None detected.")
+    print("No findings under the current rules.")
 else:
     for ts, ip, user, count in brute_force_successes:
-        print(f"[{ts}] IP {ip} logged in as '{user}' after {count} failed attempts")
+        print(f"[HIGH] Login after {count} failures: {ip} as {user!r} at {ts}")
+
+print(f"\nTOP SOURCES BY FAILURES (top {TOP_N})")
+if not failed_ips:
+    print("No failed logins recorded.")
+else:
+    print(f"{'IP':<20}{'Failures':>8}")
+    for ip, count in failed_ips.most_common(TOP_N):
+        print(f"{ip:<20}{count:>8}")
+
+print(f"\nTOP TARGETED USERNAMES (top {TOP_N})")
+if not failed_users:
+    print("No failed logins recorded.")
+else:
+    print(f"{'Username':<20}{'Failures':>8}")
+    for username, count in failed_users.most_common(TOP_N):
+        print(f"{username!r:<20}{count:>8}")

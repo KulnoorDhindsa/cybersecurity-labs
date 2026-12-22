@@ -14,3 +14,54 @@ Jan 10 12:16:21 server sshd[1011]: Failed password for bob from 192.168.1.20 por
 
 Dec  1 10:00:00 host sshd[1]: Failed password for john.doe from 192.0.2.50 port 22 ssh2
 Dec  1 10:00:05 host sshd[1]: Failed password for root from 2001:db8::1 port 22 ssh2
+
+Dec 31 23:58:10 server sshd[2001]: Failed password for deploy from 198.51.100.5 port 40211 ssh2
+Dec 31 23:59:40 server sshd[2002]: Failed password for deploy from 198.51.100.5 port 40212 ssh2
+Jan  1 00:01:05 server sshd[2003]: Accepted password for deploy from 198.51.100.5 port 40213 ssh2
+Jan  1 03:00:00 server sshd[2004]: Failed password for admin from 203.0.113.50 port 52100 ssh2
+Jan  1 03:00:05 server sshd[2025]: Failed password for ubuntu from 198.51.100.99 port 60100 ssh2
+Jan  1 03:00:15 server sshd[2005]: Failed password for root from 203.0.113.50 port 52101 ssh2
+Jan  1 03:00:20 server sshd[2026]: Failed password for ubuntu from 198.51.100.99 port 60101 ssh2
+Jan  1 03:00:30 server sshd[2006]: Failed password for admin from 203.0.113.50 port 52102 ssh2
+Jan  1 03:00:35 server sshd[2027]: Failed password for ubuntu from 198.51.100.99 port 60102 ssh2
+Jan  1 03:00:45 server sshd[2007]: Failed password for root from 203.0.113.50 port 52103 ssh2
+Jan  1 03:00:50 server sshd[2028]: Failed password for ubuntu from 198.51.100.99 port 60103 ssh2
+Jan  1 03:01:00 server sshd[2008]: Failed password for admin from 203.0.113.50 port 52104 ssh2
+Jan  1 03:01:05 server sshd[2029]: Failed password for ubuntu from 198.51.100.99 port 60104 ssh2
+Jan  1 03:01:15 server sshd[2009]: Failed password for root from 203.0.113.50 port 52105 ssh2
+Jan  1 03:01:20 server sshd[2030]: Failed password for ubuntu from 198.51.100.99 port 60105 ssh2
+Jan  1 03:01:30 server sshd[2010]: Failed password for admin from 203.0.113.50 port 52106 ssh2
+Jan  1 03:01:35 server sshd[2031]: Failed password for ubuntu from 198.51.100.99 port 60106 ssh2
+Jan  1 03:01:45 server sshd[2011]: Failed password for root from 203.0.113.50 port 52107 ssh2
+Jan  1 03:01:50 server sshd[2032]: Failed password for ubuntu from 198.51.100.99 port 60107 ssh2
+Jan  1 03:02:00 server sshd[2012]: Failed password for admin from 203.0.113.50 port 52108 ssh2
+Jan  1 03:02:05 server sshd[2033]: Failed password for ubuntu from 198.51.100.99 port 60108 ssh2
+Jan  1 03:02:15 server sshd[2013]: Failed password for root from 203.0.113.50 port 52109 ssh2
+Jan  1 03:02:20 server sshd[2034]: Failed password for ubuntu from 198.51.100.99 port 60109 ssh2
+Jan  1 03:02:30 server sshd[2014]: Failed password for admin from 203.0.113.50 port 52110 ssh2
+Jan  1 03:02:35 server sshd[2035]: Failed password for ubuntu from 198.51.100.99 port 60110 ssh2
+Jan  1 03:02:45 server sshd[2015]: Failed password for root from 203.0.113.50 port 52111 ssh2
+Jan  1 03:02:50 server sshd[2036]: Failed password for ubuntu from 198.51.100.99 port 60111 ssh2
+Jan  1 03:03:00 server sshd[2016]: Failed password for admin from 203.0.113.50 port 52112 ssh2
+Jan  1 03:03:05 server sshd[2037]: Failed password for ubuntu from 198.51.100.99 port 60112 ssh2
+Jan  1 03:03:15 server sshd[2017]: Failed password for root from 203.0.113.50 port 52113 ssh2
+Jan  1 03:03:20 server sshd[2038]: Failed password for ubuntu from 198.51.100.99 port 60113 ssh2
+Jan  1 03:03:30 server sshd[2018]: Failed password for admin from 203.0.113.50 port 52114 ssh2
+Jan  1 03:03:35 server sshd[2039]: Failed password for ubuntu from 198.51.100.99 port 60114 ssh2
+Jan  1 03:03:45 server sshd[2019]: Failed password for root from 203.0.113.50 port 52115 ssh2
+Jan  1 03:03:50 server sshd[2040]: Failed password for ubuntu from 198.51.100.99 port 60115 ssh2
+Jan  1 03:04:00 server sshd[2020]: Failed password for admin from 203.0.113.50 port 52116 ssh2
+Jan  1 03:04:05 server sshd[2041]: Failed password for ubuntu from 198.51.100.99 port 60116 ssh2
+Jan  1 03:04:15 server sshd[2021]: Failed password for root from 203.0.113.50 port 52117 ssh2
+Jan  1 03:04:20 server sshd[2042]: Failed password for ubuntu from 198.51.100.99 port 60117 ssh2
+Jan  1 03:04:30 server sshd[2022]: Failed password for admin from 203.0.113.50 port 52118 ssh2
+Jan  1 03:04:35 server sshd[2043]: Failed password for ubuntu from 198.51.100.99 port 60118 ssh2
+Jan  1 03:04:45 server sshd[2023]: Failed password for root from 203.0.113.50 port 52119 ssh2
+Jan  1 03:05:00 server sshd[2024]: Accepted password for admin from 203.0.113.50 port 52150 ssh2
+Jan  1 03:05:10 server sshd[2044]: Accepted password for ubuntu from 198.51.100.99 port 60150 ssh2
+Jan  1 09:14:02 server sshd[2045]: Failed password for john.doe from 192.0.2.50 port 45001 ssh2
+Jan  1 09:20:31 server sshd[2046]: Failed password for root from 2001:db8::1 port 45002 ssh2
+Jan  1 10:02:47 server sshd[2047]: Failed password for =1+1 from 192.0.2.77 port 45003 ssh2
+Jan  1 11:30:15 server sshd[2048]: Failed password for invalid user oracle from 192.0.2.88 port 45004 ssh2
+Jan  1 12:00:01 server sshd[2049]: Accepted publickey for devops from 192.0.2.99 port 45005 ssh2: ED25519 SHA256:EXAMPLEFINGERPRINT
+Jan  1 12:05:00 server CRON[2231]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
